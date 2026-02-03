@@ -1,0 +1,62 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  http2:
+    enabled: true
+spring:
+  profiles:
+    active: dev
+
+  output:
+    ansi:
+      enabled: always
+      
+  task:
+    execution:
+      pool:
+        core-size: 5
+        max-size: 10
+        queue-capacity: 5
+        keep-alive: 30s
+    scheduling:
+      pool:
+        size: 100
+  mvc:
+    view:
+      prefix: /WEB-INF/views
+      suffix: .jsp
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+      naming:
+          physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+          implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+    show-sql: true
+    open-in-view: false 
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/lightChat?characterEncoding=UTF-8&serverTimezone=Asia/Seoul&autoReconnect=true&allowMultiQueries=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: asdf1234
+    hikari:
+      pool-name: HikariCP
+      maximum-pool-size: 10
+      connection-timeout: 100000
+      validation-timeout: 100000
+      max-lifetime: 180000
+  servlet:
+    multipart:
+      max-file-size: 40MB
+      max-request-size: 40MB
+  
+  gson:
+    date-format: yyyy-MM-dd HH:mm:ss
